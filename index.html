@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>LBB Market - Kasuwar Kaya</title>
+<meta name="description" content="LBB Market - Saya da sayarwa kowane irin kaya cikin sauki">
+<meta name="theme-color" content="#0F5132">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<style>
+  :root {
+    --forest: #0F5132;
+    --forest-dark: #0A3D24;
+    --leaf: #2E8B57;
+    --mint: #E8F5E9;
+    --white: #FFFFFF;
+    --ink: #1A2E22;
+    --gray: #6B7A70;
+    --border: #D7E8DA;
+    --danger: #C0392B;
+    --gold-accent: #C9A227;
+    --shadow: 0 2px 12px rgba(15, 81, 50, 0.08);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--mint);
+    color: var(--ink);
+    min-height: 100vh;
+    padding-bottom: 70px;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+    color: var(--white);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--gold-accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forest-dark);
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  .logo-mark-img {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: block;
+  }
+
+  .header-icon-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: var(--white);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .search-bar input {
+    border: none;
+    background: none;
+    outline: none;
+    flex: 1;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* Category chips */
+  .categories {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 16px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+  .categories::-webkit-scrollbar { display: none; }
+
+  .chip {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: var(--mint);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forest-dark);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .chip.active {
+    background: var(--forest);
+    color: var(--white);
+    border-color: var(--forest);
+  }
+
+  /* Listings grid */
+  .listings-container {
+    padding: 16px;
+  }
+
+  .section-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--forest-dark);
+  }
+
+  .listings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .listing-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+
+  .listing-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--leaf);
+  }
+
+  .listing-body {
+    padding: 10px 12px 12px;
+  }
+
+  .listing-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .listing-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--forest);
+  }
+
+  .listing-loc {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray);
+  }
+
+  .empty-state-icon { font-size: 44px; margin-bottom: 12px; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+    z-index: 100;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--gray);
+    font-size: 10.5px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 12px;
+  }
+
+  .nav-item.active { color: var(--forest); }
+  .nav-icon { font-size: 21px; }
+
+  .fab-post {
+    position: fixed;
+    bottom: 74px;
+    right: 18px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    font-size: 26px;
+    box-shadow: 0 6px 16px rgba(15,81,50,0.35);
+    cursor: pointer;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Modal / Screens */
+  .screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--mint);
+    z-index: 200;
+    overflow-y: auto;
+  }
+  .screen.open { display: block; }
+
+  .screen-header {
+    background: var(--forest);
+    color: var(--white);
+    padding: 16px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: var(--white);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .screen-title { font-size: 17px; font-weight: 700; }
+
+  .form-body { padding: 20px; }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest-dark);
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14.5px;
+    background: var(--white);
+    outline: none;
+    font-family: inherit;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--forest);
+  }
+
+  .form-textarea { min-height: 90px; resize: vertical; }
+
+  .image-upload-box {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    color: var(--gray);
+    cursor: pointer;
+    background: var(--white);
+  }
+
+  .preview-imgs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .preview-imgs img {
+    width: 70px; height: 70px; object-fit: cover; border-radius: 8px;
+  }
+
+  .fee-banner {
+    background: var(--white);
+    border: 1.5px solid var(--gold-accent);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .fee-banner-label { font-size: 13px; color: var(--gray); font-weight: 600; }
+  .fee-banner-amount { font-size: 20px; font-weight: 900; color: var(--forest); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:disabled { opacity: 0.6; }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 15px;
+    background: var(--white);
+    color: var(--forest);
+    border: 1.5px solid var(--forest);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* Detail screen */
+  .detail-img-main {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: var(--leaf);
+  }
+
+  .detail-body { padding: 18px; }
+  .detail-price { font-size: 24px; font-weight: 900; color: var(--forest); margin-bottom: 6px; }
+  .detail-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .detail-meta { display: flex; gap: 14px; font-size: 12.5px; color: var(--gray); margin-bottom: 16px; }
+  .detail-desc { font-size: 14px; line-height: 1.6; color: var(--ink); margin-bottom: 20px; }
+
+  .seller-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .seller-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--mint); color: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+  }
+  .seller-name { font-weight: 700; font-size: 14px; }
+  .seller-label { font-size: 11.5px; color: var(--gray); }
+
+  .contact-btn {
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
+  /* Auth */
+  .auth-wrap { padding: 40px 24px; }
+  .auth-logo {
+    width: 72px; height: 72px;
+    border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin: 0 auto 16px;
+  }
+  .auth-title { text-align: center; font-size: 22px; font-weight: 800; color: var(--forest-dark); margin-bottom: 6px; }
+  .auth-sub { text-align: center; font-size: 13.5px; color: var(--gray); margin-bottom: 28px; }
+  .auth-toggle { text-align: center; margin-top: 16px; font-size: 13.5px; color: var(--gray); }
+  .auth-toggle span { color: var(--forest); font-weight: 700; cursor: pointer; }
+
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    max-width: 85%;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; }
+
+  .loader {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .my-listing-row {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .my-listing-thumb {
+    width: 50px; height: 50px; border-radius: 8px; background: var(--mint);
+    display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--leaf);
+    flex-shrink: 0;
+  }
+  .my-listing-info { flex: 1; min-width: 0; }
+  .my-listing-info .t { font-weight: 700; font-size: 13.5px; }
+  .my-listing-info .p { color: var(--forest); font-weight: 800; font-size: 13.5px; }
+  .status-pill {
+    font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+    background: var(--mint); color: var(--forest); text-transform: uppercase;
+  }
+  .status-pill.pending { background: #FFF3CD; color: #856404; }
+
+  .delete-icon-btn {
+    background: none; border: none; color: var(--danger); font-size: 18px; cursor: pointer; padding: 6px;
+  }
+
+  .admin-badge {
+    background: var(--gold-accent);
+    color: var(--forest-dark);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+    margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- MAIN HOME SCREEN -->
+<div id="home-screen">
+  <header class="app-header">
+    <div class="header-top">
+      <div class="logo"><img src="icons/icon-192.png" class="logo-mark-img" alt="LBB Market"> LBB Market</div>
+      <button class="header-icon-btn" onclick="openScreen('profile-screen')">👤</button>
+    </div>
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="search-input" placeholder="Nemi kaya..." oninput="renderListings()">
+    </div>
+  </header>
+
+  <div class="categories" id="category-bar">
+    <div class="chip active" data-cat="Duka">Duka</div>
+    <div class="chip" data-cat="Tufafi">Tufafi</div>
+    <div class="chip" data-cat="Lantarki">Lantarki</div>
+    <div class="chip" data-cat="Waya">Waya</div>
+    <div class="chip" data-cat="Gida">Kayan Gida</div>
+    <div class="chip" data-cat="Mota">Mota</div>
+    <div class="chip" data-cat="Kyawawa">Kyawawa</div>
+    <div class="chip" data-cat="Sauran">Sauran</div>
+  </div>
+
+  <div class="listings-container">
+    <div class="section-title">Kayayyaki</div>
+    <div class="listings-grid" id="listings-grid"></div>
+  </div>
+</div>
+
+<button class="fab-post" onclick="handlePostClick()">+</button>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="home" onclick="showHome()">
+    <span class="nav-icon">🏠</span> Gida
+  </button>
+  <button class="nav-item" onclick="handlePostClick()">
+    <span class="nav-icon">➕</span> Sayar
+  </button>
+  <button class="nav-item" onclick="openScreen('my-listings-screen'); renderMyListings();">
+    <span class="nav-icon">📦</span> Nawa
+  </button>
+  <button class="nav-item" onclick="openScreen('profile-screen')">
+    <span class="nav-icon">👤</span> Ni
+  </button>
+</nav>
+
+<!-- AUTH SCREEN -->
+<div class="screen" id="auth-screen">
+  <div class="auth-wrap">
+    <div class="auth-logo"><img src="icons/icon-192.png" alt="LBB Market" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+    <div class="auth-title">Barka da zuwa LBB Market</div>
+    <div class="auth-sub" id="auth-subtitle">Shiga domin sayarwa ko saye</div>
+
+    <div class="form-group">
+      <label class="form-label">Imel</label>
+      <input type="email" class="form-input" id="auth-email" placeholder="misali@gmail.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" id="auth-password" placeholder="••••••••">
+    </div>
+    <div class="form-group" id="auth-name-group" style="display:none;">
+      <label class="form-label">Suna</label>
+      <input type="text" class="form-input" id="auth-name" placeholder="Sunanka">
+    </div>
+
+    <button class="btn-primary" id="auth-submit-btn" onclick="handleAuth()">Shiga</button>
+    <button class="btn-secondary" onclick="closeAuthScreen()">Ba yanzu ba</button>
+
+    <div class="auth-toggle" id="auth-toggle-text">
+      Ba ka da account? <span onclick="toggleAuthMode()">Yi rajista</span>
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <span onclick="showForgotPassword()" style="color:var(--gray); font-size:12.5px; cursor:pointer; text-decoration:underline;">Manta password?</span>
+    </div>
+  </div>
+</div>
+
+<!-- POST LISTING SCREEN -->
+<div class="screen" id="post-screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="closeScreen('post-screen')">←</button>
+    <div class="screen-title">Sayar da Kaya</div>
+  </div>
+  <div class="form-body">
+    <div class="fee-banner">
+      <div>
+        <div class="fee-banner-label">Kudin Listing</div>
+        <div class="fee-banner-amount">₦300</div>
+      </div>
+      <div style="font-size:26px;">💳</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Hoton Kaya</label>
+      <div class="image-upload-box" onclick="document.getElementById('img-input').click()">
+        📷 Danna domin ɗora hoto
+      </div>
+      <input type="file" id="img-input" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+      <div class="preview-imgs" id="preview-imgs"></div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Sunan Kaya</label>
+      <input type="text" class="form-input" id="p-title" placeholder="misali: Wayar Samsung A14">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Kaso</label>
+      <select class="form-select" id="p-category">
+        <option>Tufafi</option>
+        <option>Lantarki</option>
+        <option>Waya</option>
+        <option>Kayan Gida</option>
+        <option>Mota</option>
+        <option>Kyawawa</option>
+        <option>Sauran</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Farashi (₦)</label>
+      <input type="number" class="form-input" id="p-price" placeholder="misali: 15000">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Bayani</label>
+      <textarea class="form-textarea" id="p-desc" placeholder="Bayyana kayan naka..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Wurin da kake (Location)</label>
+      <input type="text" class="form-input" id="p-location" placeholder="misali: Kano, Kumbotso">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Lambar Waya (WhatsApp)</label>
+      <input type="tel" class="form-input" id="p-phone" placeholder="080XXXXXXXX">
+    </div>
+
+    <button class="btn-primary" id="submit-listing-btn" onclick="submitListing()">Biya ₦300 ka Buga</button>
+  </div>
+</div>
+
+<!-- DETAIL SCREEN -->
+<div class="screen" id="detail-screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="closeScreen('detail-screen')">←</button>
+    <div class="screen-title">Bayanin Kaya</div>
+  </div>
+  <div id="detail-content"></div>
+</div>
+
+<!-- MY LISTINGS SCREEN -->
+<div class="screen" id="my-listings-screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="closeScreen('my-listings-screen')">←</button>
+    <div class="screen-title">Kayayyakina</div>
+  </div>
+  <div class="form-body" id="my-listings-content"></div>
+</div>
+
+<!-- PROFILE SCREEN -->
+<div class="screen" id="profile-screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="closeScreen('profile-screen')">←</button>
+    <div class="screen-title">Bayanina</div>
+  </div>
+  <div class="form-body" id="profile-content"></div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div class="screen" id="admin-screen">
+  <div class="screen-header">
+    <button class="back-btn" onclick="closeScreen('admin-screen')">←</button>
+    <div class="screen-title">Admin Panel <span class="admin-badge">ADMIN</span></div>
+  </div>
+  <div class="form-body" id="admin-content"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// ============ FIREBASE CONFIG (PLACEHOLDER - REPLACE WITH REAL CONFIG) ============
+const firebaseConfig = {
+  apiKey: "AIzaSyCXhiY3WGVqP8i01Sp-d2uDtrfLTSpJJWg",
+  authDomain: "lbb-market-app-59b2a.firebaseapp.com",
+  projectId: "lbb-market-app-59b2a",
+  storageBucket: "lbb-market-app-59b2a.firebasestorage.app",
+  messagingSenderId: "639465355839",
+  appId: "1:639465355839:web:a8fc5685b6fd4f815ed68a",
+  measurementId: "G-HH6P03PLKK"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const ADMIN_EMAIL = "arewaaddy@gmail.com";
+const PAYSTACK_PUBLIC_KEY = "pk_test_4b3a3f4b0cfd692b8c71bec90fc9e778176cb281";
+const LISTING_FEE = 300;
+
+let currentUser = null;
+let allListings = [];
+let selectedImageBase64 = null;
+let authMode = 'login'; // or 'signup'
+let pendingListingData = null;
+
+// ============ SAMPLE/DEMO LISTINGS (shown until real listings exist) ============
+const SAMPLE_LISTINGS = [
+  { id: 'demo1', title: 'Wayar Samsung Galaxy A14', category: 'Waya', price: 145000, location: 'Kano, Kumbotso', desc: 'Sabuwar waya, cikakke a jaka, 128GB, 6GB RAM. Warranty na wata 6.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&q=80', isDemo: true },
+  { id: 'demo2', title: 'Kaset din Jeans na Maza', category: 'Tufafi', price: 8500, location: 'Kano, Sabon Gari', desc: 'Jeans mai inganci, sizes daban-daban akwai (30-38).', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80', isDemo: true },
+  { id: 'demo3', title: 'Takalmin Nike Air Force', category: 'Tufafi', price: 22000, location: 'Kano, Fagge', desc: 'Original, size 40-45 akwai. Sabo ne kwata-kwata.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&q=80', isDemo: true },
+  { id: 'demo4', title: 'Laptop HP ProBook', category: 'Lantarki', price: 285000, location: 'Kano, Nassarawa', desc: 'Core i5, 8GB RAM, 256GB SSD. Yana aiki sosai, babu matsala.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&q=80', isDemo: true },
+  { id: 'demo5', title: 'Kujerar Zama na Zamani', category: 'Kayan Gida', price: 35000, location: 'Kano, Gwale', desc: 'Kujera mai kyau domin ɗakin zama, launin ruwan kasa.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80', isDemo: true },
+  { id: 'demo6', title: 'Agogo na Hannu (Wristwatch)', category: 'Kyawawa', price: 12000, location: 'Kano, Kumbotso', desc: 'Agogo mai inganci, stainless steel, waterproof.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&q=80', isDemo: true },
+  { id: 'demo7', title: 'Belun Kunne (Headphones)', category: 'Lantarki', price: 9500, location: 'Kano, Sabon Gari', desc: 'Wireless bluetooth headphones, sauti mai kyau.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80', isDemo: true },
+  { id: 'demo8', title: 'Rigar Ankara Mata', category: 'Tufafi', price: 15000, location: 'Kano, Fagge', desc: 'Ankara mai kyau, an dinka da hannu, sizes M-XL.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&q=80', isDemo: true },
+  { id: 'demo9', title: "Na'urar Blender", category: 'Kayan Gida', price: 18500, location: 'Kano, Nassarawa', desc: "Blender mai karfi, domin cakuda abinci da ruwan 'ya'yan itace.", phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400&q=80', isDemo: true },
+  { id: 'demo10', title: 'Taya Mota (Car Tire)', category: 'Mota', price: 45000, location: 'Kano, Gwale', desc: 'Taya sabuwa, size 15-17 akwai, inganci sosai.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1621361365424-06f0e1eb9430?w=400&q=80', isDemo: true },
+  { id: 'demo11', title: 'Fatalwar Turare (Perfume)', category: 'Kyawawa', price: 7000, location: 'Kano, Kumbotso', desc: 'Turare mai kamshi na dogon lokaci, original.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&q=80', isDemo: true },
+  { id: 'demo12', title: 'Jakar Baya (Backpack)', category: 'Sauran', price: 11000, location: 'Kano, Sabon Gari', desc: 'Jaka mai girma, domin makaranta ko tafiya, durable.', phone: '08012345678', sellerEmail: 'demo@lbbmarket.com', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80', isDemo: true }
+];
+
+// ============ UTILITIES ============
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function openScreen(id) {
+  if (id !== 'auth-screen' && !currentUser && (id === 'my-listings-screen' || id === 'profile-screen')) {
+    // allow profile screen to show login prompt
+  }
+  document.getElementById(id).classList.add('open');
+}
+function closeScreen(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function showHome() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('open'));
+}
+
+function handlePostClick() {
+  if (!currentUser) {
+    document.getElementById('auth-subtitle').textContent = 'Shiga kafin ka sayar da kaya';
+    openScreen('auth-screen');
+    return;
+  }
+  openScreen('post-screen');
+}
+
+// ============ AUTH ============
+function toggleAuthMode() {
+  authMode = authMode === 'login' ? 'signup' : 'login';
+  document.getElementById('auth-name-group').style.display = authMode === 'signup' ? 'block' : 'none';
+  document.getElementById('auth-submit-btn').textContent = authMode === 'signup' ? 'Yi Rajista' : 'Shiga';
+  document.getElementById('auth-toggle-text').innerHTML = authMode === 'signup'
+    ? 'Kana da account? <span onclick="toggleAuthMode()">Shiga</span>'
+    : 'Ba ka da account? <span onclick="toggleAuthMode()">Yi rajista</span>';
+}
+
+function closeAuthScreen() {
+  closeScreen('auth-screen');
+}
+
+function showForgotPassword() {
+  const email = prompt("Shigar da imel dinka domin sake saita password:");
+  if (!email) return;
+  auth.sendPasswordResetEmail(email)
+    .then(() => showToast("An turo email na sake saita password"))
+    .catch(err => showToast("Kuskure: " + err.message));
+}
+
+async function handleAuth() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const btn = document.getElementById('auth-submit-btn');
+
+  if (!email || !password) { showToast("Cika imel da password"); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span>';
+
+  try {
+    if (authMode === 'signup') {
+      const name = document.getElementById('auth-name').value.trim();
+      if (!name) { showToast("Shigar da sunanka"); btn.disabled = false; btn.textContent = 'Yi Rajista'; return; }
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      await db.collection('users').doc(cred.user.uid).set({
+        name, email, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      showToast("An yi rajista cikin nasara!");
+    } else {
+      await auth.signInWithEmailAndPassword(email, password);
+      showToast("An shiga cikin nasara!");
+    }
+    closeAuthScreen();
+  } catch (err) {
+    showToast("Kuskure: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = authMode === 'signup' ? 'Yi Rajista' : 'Shiga';
+  }
+}
+
+auth.onAuthStateChanged(user => {
+  currentUser = user;
+  renderProfile();
+});
+
+// ============ IMAGE HANDLING ============
+function handleImageSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    selectedImageBase64 = e.target.result;
+    document.getElementById('preview-imgs').innerHTML = `<img src="${selectedImageBase64}">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ============ POST LISTING + PAYSTACK ============
+function submitListing() {
+  const title = document.getElementById('p-title').value.trim();
+  const category = document.getElementById('p-category').value;
+  const price = document.getElementById('p-price').value;
+  const desc = document.getElementById('p-desc').value.trim();
+  const location = document.getElementById('p-location').value.trim();
+  const phone = document.getElementById('p-phone').value.trim();
+
+  if (!title || !price || !location || !phone) {
+    showToast("Cika duk fannonin da ake bukata");
+    return;
+  }
+
+  pendingListingData = { title, category, price, desc, location, phone };
+  payWithPaystack();
+}
+
+function payWithPaystack() {
+  if (typeof PaystackPop === 'undefined') {
+    loadPaystackScript(() => launchPaystack());
+  } else {
+    launchPaystack();
+  }
+}
+
+function loadPaystackScript(cb) {
+  const script = document.createElement('script');
+  script.src = 'https://js.paystack.co/v1/inline.js';
+  script.onload = cb;
+  document.body.appendChild(script);
+}
+
+function launchPaystack() {
+  const handler = PaystackPop.setup({
+    key: PAYSTACK_PUBLIC_KEY,
+    email: currentUser.email,
+    amount: LISTING_FEE * 100,
+    currency: 'NGN',
+    ref: 'LBB-' + Date.now(),
+    callback: function(response) {
+      saveListing(response.reference);
+    },
+    onClose: function() {
+      showToast("An soke biyan kudi");
+    }
+  });
+  handler.openIframe();
+}
+
+async function saveListing(paymentRef) {
+  const btn = document.getElementById('submit-listing-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span>';
+
+  try {
+    await db.collection('lbb_listings').add({
+      ...pendingListingData,
+      image: selectedImageBase64 || null,
+      sellerUid: currentUser.uid,
+      sellerEmail: currentUser.email,
+      status: 'active',
+      paymentRef,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    showToast("An buga kayan naka cikin nasara!");
+    closeScreen('post-screen');
+    resetPostForm();
+    loadListings();
+  } catch (err) {
+    showToast("Kuskure wajen ajiyewa: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Biya ₦300 ka Buga';
+  }
+}
+
+function resetPostForm() {
+  document.getElementById('p-title').value = '';
+  document.getElementById('p-price').value = '';
+  document.getElementById('p-desc').value = '';
+  document.getElementById('p-location').value = '';
+  document.getElementById('p-phone').value = '';
+  document.getElementById('preview-imgs').innerHTML = '';
+  selectedImageBase64 = null;
+}
+
+// ============ LISTINGS ============
+function loadListings() {
+  db.collection('lbb_listings')
+    .where('status', '==', 'active')
+    .orderBy('createdAt', 'desc')
+    .onSnapshot(snap => {
+      const realListings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      allListings = [...realListings, ...SAMPLE_LISTINGS];
+      renderListings();
+    }, err => {
+      console.error(err);
+      allListings = [...SAMPLE_LISTINGS];
+      renderListings();
+    });
+}
+
+let activeCategory = 'Duka';
+
+document.getElementById('category-bar').addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeCategory = chip.dataset.cat;
+  renderListings();
+});
+
+function renderListings() {
+  const searchTerm = document.getElementById('search-input').value.toLowerCase();
+  const grid = document.getElementById('listings-grid');
+
+  let filtered = allListings.filter(l => {
+    const matchesCat = activeCategory === 'Duka' || l.category === activeCategory;
+    const matchesSearch = !searchTerm || l.title.toLowerCase().includes(searchTerm);
+    return matchesCat && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+      <div class="empty-state-icon">🛍️</div>
+      <div>Babu kaya a wannan kaso tukuna</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(l => `
+    <div class="listing-card" onclick="showDetail('${l.id}')">
+      <div class="listing-img">${l.image ? `<img src="${l.image}" style="width:100%;height:100%;object-fit:cover;">` : '📦'}</div>
+      <div class="listing-body">
+        <div class="listing-title">${escapeHtml(l.title)}</div>
+        <div class="listing-price">₦${Number(l.price).toLocaleString()}</div>
+        <div class="listing-loc">📍 ${escapeHtml(l.location)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function showDetail(id) {
+  const l = allListings.find(x => x.id === id);
+  if (!l) return;
+  const initials = (l.sellerEmail || '?')[0].toUpperCase();
+  const contactButton = l.isDemo
+    ? `<button class="contact-btn" style="opacity:0.5;" onclick="showToast('Wannan misali ne kawai (demo)')">WhatsApp</button>`
+    : `<button class="contact-btn" onclick="contactSeller('${l.phone}', '${escapeHtml(l.title)}')">WhatsApp</button>`;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-img-main">${l.image ? `<img src="${l.image}" style="width:100%;height:100%;object-fit:cover;">` : '📦'}</div>
+    <div class="detail-body">
+      <div class="detail-price">₦${Number(l.price).toLocaleString()}</div>
+      <div class="detail-title">${escapeHtml(l.title)}</div>
+      <div class="detail-meta">
+        <span>📍 ${escapeHtml(l.location)}</span>
+        <span>🏷️ ${escapeHtml(l.category)}</span>
+      </div>
+      <div class="detail-desc">${escapeHtml(l.desc || 'Babu bayani')}</div>
+      <div class="seller-card">
+        <div class="seller-avatar">${initials}</div>
+        <div>
+          <div class="seller-name">${l.isDemo ? 'Misali (Demo)' : 'Mai Sayarwa'}</div>
+          <div class="seller-label">${escapeHtml(l.sellerEmail)}</div>
+        </div>
+        ${contactButton}
+      </div>
+    </div>
+  `;
+  openScreen('detail-screen');
+}
+
+function contactSeller(phone, title) {
+  const cleanPhone = phone.replace(/\D/g, '');
+  const formattedPhone = cleanPhone.startsWith('0') ? '234' + cleanPhone.slice(1) : cleanPhone;
+  const msg = encodeURIComponent(`Sannu, ina sha'awar "${title}" da na gani a LBB Market.`);
+  window.open(`https://wa.me/${formattedPhone}?text=${msg}`, '_blank');
+}
+
+// ============ MY LISTINGS ============
+function renderMyListings() {
+  const container = document.getElementById('my-listings-content');
+  if (!currentUser) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔒</div><div>Shiga domin ganin kayayyakinka</div>
+      <button class="btn-primary" style="margin-top:16px;" onclick="closeScreen('my-listings-screen'); openScreen('auth-screen');">Shiga</button>
+    </div>`;
+    return;
+  }
+
+  db.collection('lbb_listings').where('sellerUid', '==', currentUser.uid)
+    .orderBy('createdAt', 'desc').get().then(snap => {
+      if (snap.empty) {
+        container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📦</div><div>Ba ka buga wani kaya ba tukuna</div></div>`;
+        return;
+      }
+      container.innerHTML = snap.docs.map(doc => {
+        const l = doc.data();
+        return `
+        <div class="my-listing-row">
+          <div class="my-listing-thumb">${l.image ? `<img src="${l.image}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">` : '📦'}</div>
+          <div class="my-listing-info">
+            <div class="t">${escapeHtml(l.title)}</div>
+            <div class="p">₦${Number(l.price).toLocaleString()}</div>
+            <span class="status-pill ${l.status === 'active' ? '' : 'pending'}">${l.status}</span>
+          </div>
+          <button class="delete-icon-btn" onclick="deleteListing('${doc.id}')">🗑️</button>
+        </div>`;
+      }).join('');
+    });
+}
+
+function deleteListing(id) {
+  if (!confirm("Ka tabbata kana son goge wannan kaya?")) return;
+  db.collection('lbb_listings').doc(id).delete().then(() => {
+    showToast("An goge");
+    renderMyListings();
+  });
+}
+
+// ============ PROFILE ============
+function renderProfile() {
+  const container = document.getElementById('profile-content');
+  if (!currentUser) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">👤</div>
+        <div>Ba ka shiga ba tukuna</div>
+        <button class="btn-primary" style="margin-top:16px;" onclick="closeScreen('profile-screen'); openScreen('auth-screen');">Shiga / Yi Rajista</button>
+      </div>`;
+    return;
+  }
+
+  const isAdmin = currentUser.email === ADMIN_EMAIL;
+
+  container.innerHTML = `
+    <div class="seller-card" style="margin-bottom:24px;">
+      <div class="seller-avatar">${currentUser.email[0].toUpperCase()}</div>
+      <div>
+        <div class="seller-name">${currentUser.email} ${isAdmin ? '<span class="admin-badge">ADMIN</span>' : ''}</div>
+        <div class="seller-label">Memba na LBB Market</div>
+      </div>
+    </div>
+    ${isAdmin ? `<button class="btn-secondary" onclick="closeScreen('profile-screen'); openScreen('admin-screen'); renderAdmin();">🛠️ Admin Panel</button>` : ''}
+    <button class="btn-secondary" onclick="handleLogout()">Fita (Logout)</button>
+  `;
+}
+
+function handleLogout() {
+  auth.signOut().then(() => {
+    showToast("An fita");
+    closeScreen('profile-screen');
+    showHome();
+  });
+}
+
+// ============ ADMIN ============
+function renderAdmin() {
+  const container = document.getElementById('admin-content');
+  container.innerHTML = `<div class="empty-state"><span class="loader" style="border-top-color:var(--forest); border-color:rgba(15,81,50,0.2);"></span></div>`;
+
+  db.collection('lbb_listings').orderBy('createdAt', 'desc').get().then(snap => {
+    if (snap.empty) {
+      container.innerHTML = `<div class="empty-state">Babu kayayyaki a tsarin</div>`;
+      return;
+    }
+    container.innerHTML = `<div class="section-title">Duk Kayayyaki (${snap.size})</div>` + snap.docs.map(doc => {
+      const l = doc.data();
+      return `
+      <div class="my-listing-row">
+        <div class="my-listing-thumb">${l.image ? `<img src="${l.image}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">` : '📦'}</div>
+        <div class="my-listing-info">
+          <div class="t">${escapeHtml(l.title)}</div>
+          <div class="p">₦${Number(l.price).toLocaleString()} · ${escapeHtml(l.sellerEmail || '')}</div>
+          <span class="status-pill ${l.status === 'active' ? '' : 'pending'}">${l.status}</span>
+        </div>
+        <button class="delete-icon-btn" onclick="adminDeleteListing('${doc.id}')">🗑️</button>
+      </div>`;
+    }).join('');
+  });
+}
+
+function adminDeleteListing(id) {
+  if (!confirm("Admin: Ka tabbata kana son goge wannan kaya?")) return;
+  db.collection('lbb_listings').doc(id).delete().then(() => {
+    showToast("An goge (Admin)");
+    renderAdmin();
+  });
+}
+
+// ============ INIT ============
+loadListings();
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW failed:', err));
+  });
+}
+</script>
+</body>
+</html>
